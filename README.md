@@ -1,16 +1,15 @@
-# Portfolio
+# hrisnkr.com
 
-Personal portfolio built with Astro, featuring an interactive terminal interface and a configurable multi-theme color system.
+Personal portfolio of Hari — Software Engineer, Singapore.
 
-## Setup
+**Live:** https://hrisnkr.com
+
+Astro · Space Grotesk · Lenis · Deployed on Vercel
+
+## Dev
 
 ```bash
 bun install
-bun dev
-```
-
-## Deploy
-
-```bash
-bun build
+bun run dev
+bun run build
 ```
