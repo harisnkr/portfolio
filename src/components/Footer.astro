@@ -46,7 +46,7 @@
 		const sep = document.getElementById('footer-sep');
 		if (!el) return;
 		try {
-			const res = await fetch('/api/visits');
+			const res = await fetch('/api/visits', { method: 'POST' });
 			const data = await res.json();
 			if (typeof data.count === 'number') {
 				el.textContent = `visits: ${data.count.toLocaleString()}`;
