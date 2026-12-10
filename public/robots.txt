@@ -13,4 +13,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://harisnkr.com/sitemap.xml
+Sitemap: https://hrisnkr.com/sitemap.xml
