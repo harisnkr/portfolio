@@ -9,16 +9,15 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/vercel": "^10.0.8",
+    "@astrojs/vercel": "^12.0.1",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@vercel/analytics": "^2.0.1",
     "@vercel/kv": "^1.0.1",
-    "astro": "^6.4.8"
+    "astro": "^7.5.0"
   },
   "overrides": {
     "tar": "^8.1.7",
-    "esbuild": "^0.28.2",
     "css-what": "^8.1.0",
     "sharp": "^0.35.6",
     "path-to-regexp": "^6.3.0"
