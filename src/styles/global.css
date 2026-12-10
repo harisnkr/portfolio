@@ -45,19 +45,7 @@ body {
 	font-weight: 600;
 	margin-bottom: 2rem;
 	letter-spacing: -0.01em;
-	background: linear-gradient(45deg,
-		var(--accent-blue),
-		var(--accent-mauve),
-		var(--accent-green),
-		var(--accent-yellow),
-		var(--accent-red),
-		var(--accent-blue));
-	background-size: 300% 300%;
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-	animation: gradientShift 8s ease-in-out infinite;
-	transition: all 0.3s ease;
+	color: var(--accent-blue);
 	cursor: default;
 	opacity: 0;
 	transform: translateY(40px) scale(0.9);
@@ -68,11 +56,6 @@ body {
 .visible .section-title {
 	opacity: 1;
 	transform: translateY(0) scale(1);
-}
-
-@keyframes gradientShift {
-	0%, 100% { background-position: 0% 50%; }
-	50% { background-position: 100% 50%; }
 }
 
 /* Responsive base */

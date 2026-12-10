@@ -14,18 +14,12 @@ const projects = [
 		type: 'Flutter • Mobile App',
 		title: 'MoneyFly',
 		description: 'Flutter app for tracking credit card spending and optimizing airline mile redemptions.',
-		link: '#contact',
-		linkText: 'Collaborate →',
-		external: false,
 	},
 	{
 		year: '2026',
 		type: 'TrueNAS • Proxmox • Homelab',
 		title: 'Homelab',
 		description: 'Self-hosted home server running TrueNAS and Proxmox, providing photo management, smart home automation, IoT device control, and secure remote access.',
-		link: '#contact',
-		linkText: 'Get in touch →',
-		external: false,
 	},
 	{
 		year: '2020',
@@ -50,13 +44,15 @@ const projects = [
 				</div>
 				<h3 class="project-title">{project.title}</h3>
 				<p class="project-description">{project.description}</p>
-				<a
-					href={project.link}
-					class="project-link"
-					target={project.external ? '_blank' : undefined}
-				>
-					{project.linkText}
-				</a>
+				{project.link && (
+					<a
+						href={project.link}
+						class="project-link"
+						target={project.external ? '_blank' : undefined}
+					>
+						{project.linkText}
+					</a>
+				)}
 			</article>
 		))}
 	</div>
@@ -177,7 +173,7 @@ const projects = [
 	.project-link:hover,
 	.project-link:active,
 	.project-link:global(.touch-active) {
-		color: var(--accent-mauve);
+		color: var(--accent-blue);
 		transform: translateX(4px);
 		background: rgba(137, 180, 250, 0.1);
 		border-color: var(--accent-blue);
@@ -201,7 +197,7 @@ const projects = [
 		left: 0;
 		width: 0;
 		height: 2px;
-		background: linear-gradient(90deg, var(--accent-blue), var(--accent-mauve));
+		background: var(--accent-blue);
 		transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
