@@ -11,6 +11,7 @@ const projects = [
 		link: 'https://github.com/harisnkr/portfolio',
 		wash: '#2A1418',
 		ink: '#D8A0A8',
+		minihero: true,
 	},
 	{
 		year: '2026',
@@ -20,6 +21,10 @@ const projects = [
 			'Flutter app for tracking credit card spending and optimizing airline mile redemptions.',
 		wash: '#24161F',
 		ink: '#C4A3B8',
+		wip: true,
+		phone: true,
+		image: '/images/moneyfly.webp',
+		imageAlt: 'MoneyFly app home screen on a phone',
 	},
 	{
 		year: '2026',
@@ -29,6 +34,8 @@ const projects = [
 			'Self-hosted home server running TrueNAS and Proxmox, providing photo management, smart home automation, IoT device control, and secure remote access.',
 		wash: '#2A1A13',
 		ink: '#D3A68C',
+		image: '/images/homelab.webp',
+		imageAlt: 'Homelab dashboard showing service groups',
 	},
 	{
 		year: '2020',
@@ -39,6 +46,9 @@ const projects = [
 		link: 'https://github.com/harisnkr/SIMphony',
 		wash: '#262014',
 		ink: '#CBB98A',
+		phone: true,
+		image: '/images/simphony.webp',
+		imageAlt: 'SIMphony app timetable screen on a phone',
 	},
 ];
 
@@ -87,7 +97,6 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 				<article class="card hero">
 					<div class="card-top mono">
 						<span>PORTFOLIO &copy;2026</span>
-						<span>SINGAPORE</span>
 					</div>
 					<h1 class="hero-display">
 						<span class="hero-name">Hari</span>
@@ -97,7 +106,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 						<div class="status mono">
 							<span class="wine-square" aria-hidden="true"></span>
 							<span class="status-text">
-								<span id="sg-clock">--:-- SGT</span><span id="visits-segment" hidden> &middot; VISITS <span id="visit-counter"></span></span>
+								<span id="sg-clock" class="sg-clock">--:-- SGT</span><span id="visits-segment" class="visits-segment" hidden> &middot; VISITS <span id="visit-counter" class="visit-counter"></span></span>
 							</span>
 						</div>
 						<div class="hero-meta mono">GRAB — SINGAPORE &middot; PREVIOUSLY DBS</div>
@@ -110,31 +119,81 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 						<span>ABOUT</span>
 						<span>01</span>
 					</div>
-					<p class="about-body">
-						Software Engineer at Grab in Singapore since 2022, previously at DBS. I work on
-						building and maintaining production software systems. At home, I run a small
-						homelab.
-					</p>
+					<div class="about-blocks">
+						<p>
+							Software Engineer at <span class="lit">Grab</span> in <span class="lit">Singapore</span> since
+							2022, previously at <span class="lit">DBS</span>.
+						</p>
+						<p>
+							I work on building and maintaining <span class="lit">production software systems</span>.
+						</p>
+						<p>At home, I run a small <span class="lit">homelab</span>.</p>
+					</div>
 				</article>
 
 				<!-- PROJECTS -->
 				{
 					projects.map((project) => (
 						<article
-							class="card project"
-							style={`background:${project.wash};--p-ink:${project.ink}`}
+							class={`card project${project.minihero ? ' has-minihero' : ''}`}
+							style={`background:${project.wash};--p-ink:${project.ink};--p-wash:${project.wash}`}
 						>
 							<div class="card-top mono project-labels">
-								<span>{project.year}</span>
+								<span>
+									{project.year}
+									{project.wip && <span class="wip-tag">WIP</span>}
+								</span>
 								<span>{project.tech}</span>
 							</div>
 							<h2 class="card-title">{project.title}</h2>
 							<div class="rule" aria-hidden="true" />
 							<p class="card-desc">{project.description}</p>
+							{project.minihero ? (
+								<div class="plate plate-minihero" aria-hidden="true">
+									<div class="mini-top mono">
+										<span>PORTFOLIO &copy;2026</span>
+									</div>
+									<div class="mini-display">
+										<span class="mini-name">Hari</span>
+										<span class="mini-role">Software Engineer</span>
+									</div>
+									<div class="mini-ticks">
+										<span />
+										<span />
+										<span />
+										<span class="mini-pill" />
+										<span />
+										<span />
+										<span />
+									</div>
+									<div class="mini-bottom">
+										<div class="mini-status mono">
+											<span class="wine-square mini-square"></span>
+											<span><span class="sg-clock">--:-- SGT</span><span class="visits-segment" hidden> &middot; VISITS <span class="visit-counter"></span></span></span>
+										</div>
+										<div class="mini-caption mono">THIS PAGE IS THE DEMO</div>
+									</div>
+								</div>
+							) : project.phone ? (
+								<div class="plate plate-phone">
+									<div class="phone">
+										<img src={project.image} alt={project.imageAlt} loading="lazy" />
+										<span class="plate-tint" aria-hidden="true" />
+										<span class="phone-notch" aria-hidden="true" />
+									</div>
+								</div>
+							) : (
+								<div class="plate plate-landscape">
+									<img src={project.image} alt={project.imageAlt} loading="lazy" />
+									<span class="plate-tint" aria-hidden="true" />
+								</div>
+							)}
 							{project.link && (
-								<a class="project-link" href={project.link} target="_blank" rel="noreferrer">
-									View project <span class="arrow">&rarr;</span>
-								</a>
+								<div class="project-links">
+									<a class="project-link" href={project.link} target="_blank" rel="noreferrer">
+										View project <span class="arrow">&rarr;</span>
+									</a>
+								</div>
 							)}
 						</article>
 					))
@@ -165,7 +224,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 						<span>03</span>
 					</div>
 					<h2 class="contact-heading">Let&rsquo;s connect</h2>
-					<a class="corner corner-tl" href="mailto:haria7x@gmail.com">
+					<a class="corner corner-tl" id="email-link" href="mailto:haria7x@gmail.com">
 						<span class="corner-word">Email</span>
 						<span class="corner-handle mono">haria7x@gmail.com</span>
 					</a>
@@ -187,6 +246,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 						<span class="corner-handle mono">GOOGLE DRIVE</span>
 					</a>
 				</article>
+
 			</div>
 		</div>
 	</main>
@@ -229,6 +289,12 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			align-items: center;
 			gap: 6px;
 			padding: 22px 16px 6px;
+			cursor: grab;
+			touch-action: none;
+		}
+
+		.ticks.dragging {
+			cursor: grabbing;
 		}
 
 		.tick {
@@ -348,7 +414,6 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			letter-spacing: -0.025em;
 			line-height: 1.1;
 			color: var(--ink-55);
-			margin-left: 48px;
 			margin-top: 10px;
 		}
 
@@ -387,19 +452,41 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		}
 
 		/* ---------- About ---------- */
-		.about-body {
+		.about-blocks {
+			margin-top: 36px;
+		}
+
+		.about-blocks p {
 			font-size: 20px;
-			line-height: 1.7;
+			line-height: 1.6;
 			font-weight: 400;
-			color: var(--ink);
-			margin-top: auto;
-			margin-bottom: auto;
+			color: rgba(237, 230, 230, 0.52);
 			max-width: 34ch;
+		}
+
+		.about-blocks p + p {
+			margin-top: 24px;
+		}
+
+		.about-blocks .lit {
+			color: var(--ink);
+			font-weight: 600;
 		}
 
 		/* ---------- Projects ---------- */
 		.project-labels {
 			color: var(--p-ink);
+		}
+
+		.wip-tag {
+			display: inline-block;
+			margin-left: 10px;
+			padding: 2px 6px;
+			border: 1px solid currentColor;
+			border-radius: 2px;
+			font-size: 9px;
+			letter-spacing: 0.14em;
+			vertical-align: 1px;
 		}
 
 		.rule {
@@ -413,8 +500,13 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			color: var(--ink-62);
 		}
 
+		.project-links {
+			display: flex;
+			gap: 28px;
+			margin-top: 18px;
+		}
+
 		.project-link {
-			margin-top: auto;
 			font-size: 15px;
 			font-weight: 500;
 			color: var(--ink);
@@ -422,13 +514,199 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		}
 
 		.project-link .arrow {
-			color: var(--p-ink);
-			transition: color 160ms ease;
+			display: inline-block;
+			color: var(--wine-bright);
+			transition: transform 200ms ease, color 160ms ease;
 		}
 
 		.project-link:hover {
-			color: var(--p-ink);
+			color: var(--wine-bright);
 		}
+
+		.project:hover .project-link .arrow,
+		.project:focus-within .project-link .arrow {
+			transform: translateX(4px);
+		}
+
+		/* ---------- Project visual plates ---------- */
+		.plate {
+			position: relative;
+			flex: 1;
+			min-height: 0;
+			margin-top: 24px;
+			border-radius: 6px;
+			border: 1px solid rgba(255, 255, 255, 0.09);
+			overflow: hidden;
+			background: rgba(0, 0, 0, 0.18);
+		}
+
+		.plate img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			filter: saturate(0.45) contrast(1.03);
+			transition: filter 350ms ease;
+		}
+
+		.plate-landscape img {
+			object-position: 50% 0;
+		}
+
+		.plate-tint {
+			position: absolute;
+			inset: 0;
+			background: var(--p-wash);
+			opacity: 0.28;
+			pointer-events: none;
+			transition: opacity 350ms ease;
+		}
+
+		.project:hover .plate img,
+		.project:focus-within .plate img {
+			filter: saturate(1) contrast(1);
+		}
+
+		.project:hover .plate-tint,
+		.project:focus-within .plate-tint {
+			opacity: 0;
+		}
+
+		/* Phone-framed screenshots (MoneyFly, SIMphony) */
+		.plate-phone {
+			display: flex;
+			align-items: stretch;
+			justify-content: center;
+			padding: 14px;
+		}
+
+		.phone {
+			position: relative;
+			height: 100%;
+			aspect-ratio: 0.462;
+			flex: none;
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			border-radius: 18px;
+			overflow: hidden;
+			background: #000;
+		}
+
+		.phone img {
+			position: absolute;
+			inset: 0;
+		}
+
+		.phone .plate-tint {
+			z-index: 1;
+		}
+
+		.phone-notch {
+			position: absolute;
+			top: 6px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 34%;
+			height: 5px;
+			border-radius: 999px;
+			background: rgba(0, 0, 0, 0.55);
+			z-index: 2;
+		}
+
+		/* Portfolio plate — a miniature replica of the hero, live type */
+		.plate-minihero {
+			display: flex;
+			flex-direction: column;
+			padding: 16px 20px;
+		}
+
+		.mini-top {
+			color: var(--ink-45);
+		}
+
+		.mini-display {
+			margin-top: auto;
+			margin-bottom: auto;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.mini-name {
+			font-size: 32px;
+			font-weight: 600;
+			letter-spacing: -0.03em;
+			line-height: 1.02;
+			color: var(--ink);
+		}
+
+		.mini-role {
+			font-size: 17px;
+			font-weight: 500;
+			letter-spacing: -0.02em;
+			line-height: 1.1;
+			color: var(--ink-55);
+			margin-top: 3px;
+		}
+
+		.mini-ticks {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin-top: 12px;
+		}
+
+		.mini-ticks span {
+			width: 1px;
+			height: 11px;
+			border-radius: 999px;
+			background: rgba(237, 230, 230, 0.28);
+		}
+
+		.mini-ticks .mini-pill {
+			width: 24px;
+			background: var(--wine);
+		}
+
+		.mini-bottom {
+			margin-top: 12px;
+			border-top: 1px solid var(--hairline);
+			padding-top: 10px;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 4px 16px;
+		}
+
+		.mini-status {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			color: var(--ink-62);
+		}
+
+		.mini-square {
+			width: 7px;
+			height: 7px;
+		}
+
+		.mini-caption {
+			color: var(--ink-45);
+		}
+
+		/* The mini-hero card trades a little air for plate height —
+		   its visual is live content and cannot crop like a photo. */
+		.has-minihero .card-title {
+			margin-top: 24px;
+		}
+
+		.has-minihero .card-desc {
+			margin-top: 14px;
+		}
+
+		.has-minihero .plate {
+			margin-top: 16px;
+		}
+
 
 		/* ---------- Stack ---------- */
 		.stack-grid {
@@ -446,6 +724,11 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
+			transition: background 200ms ease;
+		}
+
+		.stack-cell:hover {
+			background: color-mix(in srgb, var(--wine) 9%, transparent);
 		}
 
 		.stack-cell:nth-child(3n) {
@@ -525,6 +808,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			align-items: flex-end;
 		}
 
+
 		@media (max-width: 640px) {
 			.card {
 				padding: 28px;
@@ -535,12 +819,36 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 				padding: 32px 28px;
 			}
 
-			.hero-role {
-				margin-left: 18px;
-			}
-
 			.card-title {
 				font-size: 36px;
+			}
+
+			.plate {
+				margin-top: 18px;
+			}
+
+			.plate-phone {
+				padding: 10px;
+			}
+
+			.phone {
+				border-radius: 14px;
+			}
+
+			.mini-name {
+				font-size: 30px;
+			}
+
+			.mini-role {
+				font-size: 16px;
+			}
+
+			.about-blocks {
+				margin-top: 28px;
+			}
+
+			.about-blocks p {
+				font-size: 18px;
 			}
 
 			.stack-name {
@@ -575,11 +883,95 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 				font-size: 24px;
 			}
 		}
+
+		@media (max-width: 720px) {
+			/* Project cards: visual plate right under the label row, and the
+			   whole card fits the strip — no vertical scrolling to the image. */
+			.project {
+				height: calc(100dvh - 96px);
+				max-height: 760px;
+			}
+
+			.project .card-top {
+				order: 0;
+			}
+
+			.project .plate {
+				order: 1;
+				flex: none;
+				margin-top: 16px;
+			}
+
+			.project .card-title {
+				order: 2;
+				margin-top: 20px;
+				font-size: 34px;
+			}
+
+			.project .rule {
+				order: 3;
+				margin-top: 14px;
+			}
+
+			.project .card-desc {
+				order: 4;
+				margin-top: 12px;
+				font-size: 15px;
+				line-height: 1.55;
+			}
+
+			.project .project-links {
+				order: 5;
+				margin-top: auto;
+				padding-top: 16px;
+			}
+
+			.project .plate-landscape {
+				aspect-ratio: 16 / 10;
+			}
+
+			.project .plate-minihero {
+				flex: 1 1 auto;
+				min-height: 220px;
+			}
+
+			.project .plate-phone {
+				padding: 12px;
+			}
+
+			.project .phone {
+				height: min(46dvh, 400px);
+				max-width: 100%;
+			}
+
+			.project .phone img {
+				object-position: 50% 0;
+			}
+
+			/* Short-screen fallback: a card whose content is taller than
+			   the card scrolls vertically inside itself, so nothing is ever
+			   cut off. Scrollbar hidden to match the design. Touch split is
+			   native: only the card can scroll vertically and only the strip
+			   horizontally, so the browser axis-locks each gesture; Lenis
+			   leaves touch alone (syncTouch: false) and never fights it. */
+			.card {
+				overflow-y: auto;
+				overflow-x: hidden;
+				-webkit-overflow-scrolling: touch;
+				scrollbar-width: none;
+				overscroll-behavior-y: contain;
+			}
+
+			.card::-webkit-scrollbar {
+				display: none;
+			}
+		}
 	</style>
 
 	<script>
-		// Live Singapore clock for the hero status line.
-		const clockEl = document.getElementById('sg-clock');
+		// Live Singapore clock for the hero status line and its mini replica
+		// in the Portfolio card (all .sg-clock elements share one tick).
+		const clockEls = document.querySelectorAll('.sg-clock');
 		const clockFmt = new Intl.DateTimeFormat('en-GB', {
 			timeZone: 'Asia/Singapore',
 			hour: '2-digit',
@@ -587,7 +979,10 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			hour12: false,
 		});
 		function tickClock() {
-			if (clockEl) clockEl.textContent = `${clockFmt.format(new Date())} SGT`;
+			const now = `${clockFmt.format(new Date())} SGT`;
+			clockEls.forEach((el) => {
+				el.textContent = now;
+			});
 		}
 		tickClock();
 		setInterval(tickClock, 15000);
@@ -595,20 +990,53 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		// Visits: same behaviour as main's footer — one same-origin POST per
 		// load, display the count returned by /api/visits.
 		(async () => {
-			const el = document.getElementById('visit-counter');
-			const segment = document.getElementById('visits-segment');
-			if (!el) return;
+			const els = document.querySelectorAll('.visit-counter');
+			const segments = document.querySelectorAll('.visits-segment');
+			if (!els.length) return;
 			try {
 				const res = await fetch('/api/visits', { method: 'POST' });
 				const data = await res.json();
 				if (typeof data.count === 'number') {
-					el.textContent = data.count.toLocaleString();
-					if (segment) segment.hidden = false;
+					const count = data.count.toLocaleString();
+					els.forEach((el) => {
+						el.textContent = count;
+					});
+					segments.forEach((segment) => {
+						segment.hidden = false;
+					});
 				}
 			} catch {
 				// Silently skip — counter is decorative, not critical.
 			}
 		})();
+
+		// Email: a plain click copies the address (the link stays a real
+		// mailto for right-click / modifier-click / no-JS). The word flips
+		// to "Copied" briefly as confirmation.
+		const emailLink = document.getElementById('email-link');
+		if (emailLink) {
+			const word = emailLink.querySelector('.corner-word');
+			const original = word ? word.textContent : '';
+			let copyTimer;
+			emailLink.addEventListener('click', (e) => {
+				if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+				if (!navigator.clipboard || !window.isSecureContext) return;
+				e.preventDefault();
+				navigator.clipboard
+					.writeText('haria7x@gmail.com')
+					.then(() => {
+						if (!word) return;
+						word.textContent = 'Copied';
+						clearTimeout(copyTimer);
+						copyTimer = setTimeout(() => {
+							word.textContent = original;
+						}, 1600);
+					})
+					.catch(() => {
+						window.location.href = emailLink.href;
+					});
+			});
+		}
 	</script>
 
 	<script>
@@ -617,6 +1045,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 
 		const strip = document.getElementById('strip');
 		const content = document.getElementById('strip-content');
+		const ticksNav = document.querySelector('.ticks');
 		const ticks = Array.from(document.querySelectorAll('.tick'));
 		const cards = Array.from(document.querySelectorAll('.card'));
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -673,9 +1102,12 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			requestAnimationFrame(leanLoop);
 		}
 
-		// Tick buttons travel to their fraction of the range.
+		// Tick buttons travel to their fraction of the range. A click that
+		// ends a drag-scrub is swallowed so the strip stays where it was left.
+		let suppressTickClick = false;
 		ticks.forEach((tick, i) => {
 			tick.addEventListener('click', () => {
+				if (suppressTickClick) return;
 				const target = (i / (ticks.length - 1)) * maxScroll();
 				if (lenis) {
 					lenis.scrollTo(target, { duration: 1.4 });
@@ -684,5 +1116,50 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 				}
 			});
 		});
+
+		// Drag-scrub: press on the tick strip and drag — the strip follows
+		// the pointer's proportional position across the strip's full width.
+		if (ticksNav) {
+			let drag = null;
+			const scrubTo = (clientX) => {
+				const rect = ticksNav.getBoundingClientRect();
+				const frac = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+				const target = frac * maxScroll();
+				if (lenis) {
+					lenis.scrollTo(target, { immediate: true });
+				} else {
+					strip.scrollLeft = target;
+				}
+			};
+			ticksNav.addEventListener('pointerdown', (e) => {
+				if (e.button !== undefined && e.button > 0) return;
+				drag = { x: e.clientX, moved: false };
+				try {
+					ticksNav.setPointerCapture(e.pointerId);
+				} catch {}
+			});
+			ticksNav.addEventListener('pointermove', (e) => {
+				if (!drag) return;
+				if (Math.abs(e.clientX - drag.x) > 4) drag.moved = true;
+				if (drag.moved) {
+					e.preventDefault();
+					ticksNav.classList.add('dragging');
+					scrubTo(e.clientX);
+				}
+			});
+			const endDrag = () => {
+				if (!drag) return;
+				if (drag.moved) {
+					suppressTickClick = true;
+					setTimeout(() => {
+						suppressTickClick = false;
+					}, 80);
+				}
+				drag = null;
+				ticksNav.classList.remove('dragging');
+			};
+			ticksNav.addEventListener('pointerup', endDrag);
+			ticksNav.addEventListener('pointercancel', endDrag);
+		}
 	</script>
 </Layout>

@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .vercel
+
+# SIMphony web demo — removed; do not re-add
+public/simphony/

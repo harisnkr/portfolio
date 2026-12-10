@@ -20,6 +20,21 @@ const {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 
+		<!-- Randomised accent: one curated colour per visit, set before first paint -->
+		<script is:inline>
+			(function () {
+				var accents = [
+					['#8E2434', '#C14B5E'],
+					['#C93A2E', '#E5604F'],
+					['#A87C2A', '#D9A94A'],
+					['#B5502A', '#E07840']
+				];
+				var pick = accents[Math.floor(Math.random() * accents.length)];
+				document.documentElement.style.setProperty('--wine', pick[0]);
+				document.documentElement.style.setProperty('--wine-bright', pick[1]);
+			})();
+		</script>
+
 		<!-- Standard favicons -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
