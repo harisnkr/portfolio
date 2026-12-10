@@ -42,7 +42,17 @@ const projects = [
 	},
 ];
 
-const stackMain = ['Golang', 'Python', 'AWS', 'Terraform', 'Linux'];
+const stack = [
+	{ name: 'Golang', cat: 'LANG' },
+	{ name: 'Python', cat: 'LANG' },
+	{ name: 'AWS', cat: 'CLOUD' },
+	{ name: 'Terraform', cat: 'CLOUD' },
+	{ name: 'Linux', cat: 'SYSTEMS' },
+	{ name: 'TrueNAS', cat: 'SELF-HOST' },
+	{ name: 'Proxmox', cat: 'SELF-HOST' },
+	{ name: '*arr Stack', cat: 'MEDIA' },
+	{ name: 'Astro', cat: 'WEB' },
+];
 
 const ticks = Array.from({ length: 15 }, (_, i) => i);
 ---
@@ -87,7 +97,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 						<div class="status mono">
 							<span class="wine-square" aria-hidden="true"></span>
 							<span class="status-text">
-								<span id="sg-clock">--:-- SGT</span> &middot; VISITS <span id="visit-counter"></span> &middot; ALL SYSTEMS NORMAL
+								<span id="sg-clock">--:-- SGT</span><span id="visits-segment" hidden> &middot; VISITS <span id="visit-counter"></span></span>
 							</span>
 						</div>
 						<div class="hero-meta mono">GRAB — SINGAPORE &middot; PREVIOUSLY DBS</div>
@@ -134,12 +144,18 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 				<article class="card">
 					<div class="card-top mono">
 						<span>STACK</span>
-						<span>02</span>
+						<span>09 ITEMS</span>
 					</div>
-					<ul class="stack-list">
-						{stackMain.map((item) => <li>{item}</li>)}
-					</ul>
-					<div class="card-bottom mono">TRUENAS &middot; PROXMOX &middot; *ARR STACK &middot; ASTRO</div>
+					<div class="stack-grid">
+						{
+							stack.map((item) => (
+								<div class="stack-cell">
+									<div class="stack-name">{item.name}</div>
+									<div class="stack-cat mono">{item.cat}</div>
+								</div>
+							))
+						}
+					</div>
 				</article>
 
 				<!-- CONTACT -->
@@ -321,7 +337,6 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		.hero-name {
 			font-size: clamp(56px, 9vw, 92px);
 			font-weight: 600;
-			font-variation-settings: 'wdth' 108;
 			letter-spacing: -0.03em;
 			line-height: 1.02;
 			color: var(--ink);
@@ -329,8 +344,7 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 
 		.hero-role {
 			font-size: clamp(30px, 5vw, 52px);
-			font-weight: 450;
-			font-variation-settings: 'wdth' 108;
+			font-weight: 500;
 			letter-spacing: -0.025em;
 			line-height: 1.1;
 			color: var(--ink-55);
@@ -417,22 +431,43 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		}
 
 		/* ---------- Stack ---------- */
-		.stack-list {
-			list-style: none;
-			margin-top: 30px;
+		.stack-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			grid-template-rows: repeat(3, 1fr);
+			flex: 1;
+			margin-top: 26px;
 		}
 
-		.stack-list li {
-			font-size: 40px;
-			font-weight: 520;
+		.stack-cell {
+			border-top: 1px solid rgba(255, 238, 238, 0.1);
+			border-right: 1px solid rgba(255, 238, 238, 0.1);
+			padding: 14px 16px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.stack-cell:nth-child(3n) {
+			border-right: none;
+			padding-right: 0;
+		}
+
+		.stack-cell:nth-child(3n + 1) {
+			padding-left: 0;
+		}
+
+		.stack-name {
+			font-size: 20px;
+			font-weight: 600;
 			letter-spacing: -0.02em;
-			line-height: 1.18;
-			padding: 10px 0;
-			border-bottom: 1px solid var(--hairline);
+			line-height: 1.15;
+			color: var(--ink);
 		}
 
-		.stack-list li:first-child {
-			padding-top: 0;
+		.stack-cat {
+			color: var(--ink-45);
+			margin-top: 6px;
 		}
 
 		/* ---------- Contact ---------- */
@@ -501,15 +536,19 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 			}
 
 			.hero-role {
-				margin-left: 24px;
+				margin-left: 18px;
 			}
 
 			.card-title {
 				font-size: 36px;
 			}
 
-			.stack-list li {
-				font-size: 32px;
+			.stack-name {
+				font-size: 17px;
+			}
+
+			.stack-cell {
+				padding: 10px 12px;
 			}
 
 			.corner-tl,
@@ -557,12 +596,14 @@ const ticks = Array.from({ length: 15 }, (_, i) => i);
 		// load, display the count returned by /api/visits.
 		(async () => {
 			const el = document.getElementById('visit-counter');
+			const segment = document.getElementById('visits-segment');
 			if (!el) return;
 			try {
 				const res = await fetch('/api/visits', { method: 'POST' });
 				const data = await res.json();
 				if (typeof data.count === 'number') {
 					el.textContent = data.count.toLocaleString();
+					if (segment) segment.hidden = false;
 				}
 			} catch {
 				// Silently skip — counter is decorative, not critical.

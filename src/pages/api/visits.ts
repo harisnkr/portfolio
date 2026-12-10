@@ -7,6 +7,15 @@ const PRODUCTION_ORIGIN = 'https://hrisnkr.com';
 const PRODUCTION_HOSTS = new Set(['hrisnkr.com', 'www.hrisnkr.com']);
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
+function isProjectDeploymentHost(hostname: string): boolean {
+	// This project's own Vercel deployment hosts (production + branch
+	// previews + per-deployment URLs), all under the team slug.
+	return (
+		hostname.startsWith('portfolio-') &&
+		hostname.endsWith('-haris-projects-db172350.vercel.app')
+	);
+}
+
 function isAllowedSource(request: Request): boolean {
 	const source = request.headers.get('origin') ?? request.headers.get('referer');
 	if (!source) return true;
@@ -14,6 +23,7 @@ function isAllowedSource(request: Request): boolean {
 	try {
 		const url = new URL(source);
 		if (PRODUCTION_HOSTS.has(url.hostname)) return url.protocol === 'https:';
+		if (isProjectDeploymentHost(url.hostname)) return url.protocol === 'https:';
 		if (import.meta.env.DEV && LOCAL_HOSTS.has(url.hostname)) {
 			return url.protocol === 'http:' || url.protocol === 'https:';
 		}
